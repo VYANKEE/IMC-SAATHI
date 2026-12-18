@@ -41,7 +41,9 @@ const schema = z.object({
   // the schema is exactly the kind of thing that wastes a new developer's
   // time wondering "wait, do I need a Gemini key too?".
   NVIDIA_API_KEY: z.string().optional(),
-  NVIDIA_EMBEDDING_MODEL: z.string().default('nvidia/nemotron-3-embed-1b'),
+  // nemotron-3-embed-1b was retired on NVIDIA's API on 2026-11-23 (HTTP 410).
+  // 3.5-embed-1b keeps the same text embedding space; re-run scripts/embed.js after switching.
+  NVIDIA_EMBEDDING_MODEL: z.string().default('nvidia/nemotron-3.5-embed-1b'),
   NVIDIA_CHAT_MODEL: z.string().default('openai/gpt-oss-120b'),
   EMBEDDING_DIMENSIONS: z.coerce.number().int().positive().default(768),
 });

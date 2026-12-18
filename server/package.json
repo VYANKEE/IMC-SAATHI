@@ -16,7 +16,9 @@
     "ingest:check": "node scripts/ingest.js --dry-run",
     "embed": "node scripts/embed.js",
     "embed:check": "node scripts/embed.js --dry-run",
-    "eval": "node scripts/eval.js"
+    "eval": "node scripts/eval.js",
+    "index:check": "node scripts/vector-index.js",
+    "index:ensure": "node scripts/vector-index.js --ensure"
   },
   "dependencies": {
     "@langchain/core": "^0.3.26",
